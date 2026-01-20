@@ -1,0 +1,114 @@
+# --------------------------
+# OS
+# --------------------------
+.DS_Store
+Thumbs.db
+
+# --------------------------
+# Editor / IDE
+# --------------------------
+.vscode/
+.idea/
+*.swp
+*~
+*.swo
+*.swn
+.project
+.settings/
+
+# --------------------------
+# Python
+# --------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env*/
+pip-wheel-metadata/
+dist/
+build/
+*.egg-info/
+.python-version
+.pytest_cache/
+coverage/
+.coverage
+coverage.xml
+htmlcov/
+
+# --------------------------
+# cocotb / simulation artifacts
+# --------------------------
+# Generic sim outputs
+*.vcd
+*.fst
+*.vpd
+*.vcd.gz
+*.dump
+*.trace
+*.log
+*.jou
+*.wlf
+*.vvp
+sim_build/
+sim_out/
+waveforms/
+waves/
+# Icarus
+vvp
+a.out
+# Verilator
+obj_dir/
+verilator/
+simv
+simv.vdb
+simv.daidir/
+# Generic simulator directories
+work/
+db/
+
+# --------------------------
+# Build / generated files
+# --------------------------
+generated/
+build/
+reports/
+*.o
+*.d
+*.elf
+*.map
+*.hex
+
+# --------------------------
+# Project/tooling specific
+# --------------------------
+# Makefile artifacts / patches
+*.rej
+
+# --------------------------
+# Temporary / backup
+# --------------------------
+*.tmp
+*.bak
+*.orig
+
+# --------------------------
+# Logs
+# --------------------------
+logs/
+*.log
+
+# --------------------------
+# Node (if used)
+# --------------------------
+node_modules/
+
+# --------------------------
+# Misc
+# --------------------------
+.coccinelle/
+
