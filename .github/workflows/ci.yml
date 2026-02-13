@@ -30,12 +30,12 @@ jobs:
           sudo apt-get install -y -qq iverilog
 
       - name: Install Python dependencies
-        run: pip install cocotb pytest
+        run: pip install cocotb
 
       - name: Run ${{ matrix.test_module }}
         working-directory: tb
         run: |
-          make SIM=icarus TOPLEVEL=cpu_top MODULE=${{ matrix.test_module }} run
+          make SIM=icarus TOPLEVEL=cpu_top MODULE=${{ matrix.test_module }} sim
 
       - name: Upload waveform on failure
         if: failure()
