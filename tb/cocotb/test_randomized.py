@@ -31,7 +31,7 @@ async def test_randomized_sequences(dut):
     sb = Scoreboard(seed=seed)
 
     # start clock
-    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
 
     # synchronous reset
     dut.reset.value = 1
@@ -80,12 +80,12 @@ async def test_randomized_sequences(dut):
 
         # Compare registers
         for r in range(16):
-            dut_r = int((await dut.u_regfile.regs[r].value).integer) & 0xFFFFFFFF
+            dut_r = int(dut.u_regfile.regs[r].value) & 0xFFFFFFFF
             ref_r = sb.get_regs()[r] & 0xFFFFFFFF
             assert dut_r == ref_r, f"PC {pc}: reg x{r} mismatch DUT={hex(dut_r)} REF={hex(ref_r)}"
 
         # Compare a small range of memory (0..31)
         for m in range(32):
-            dut_m = int((await dut.u_dmem.mem[m].value).integer) & 0xFFFFFFFF
+            dut_m = int(dut.u_dmem.mem[m].value) & 0xFFFFFFFF
             ref_m = sb.get_mem()[m] & 0xFFFFFFFF
             assert dut_m == ref_m, f"PC {pc}: mem[{m}] mismatch DUT={hex(dut_m)} REF={hex(ref_m)}"
